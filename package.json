@@ -19,7 +19,7 @@
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
-    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto": "^5.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@tailwindcss/vite": "^4.3.5",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.3"
