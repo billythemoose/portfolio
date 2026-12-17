@@ -35,13 +35,13 @@ Check out the demo site for an "anonymized" version of the original site and the
 - **Route 53 stack:** imports the existing hosted zone and issues a DNS-validated ACM certificate for the apex and a wildcard.
 - **Secret stack:** imports a hand-made Secrets Manager secret holding the main and after-party passwords. Their values never appear in a template.
 - **Api stack:** `POST /auth` and `POST /secret` (validate handler) and `PUT /rsvp` (RSVP handler), on stage `prod`, mapped to `api.<domain>/v1`. Login endpoints are throttled to 5 requests/second, with a burst of 10. CORS allows only the apex.
-- **CloudFront stack:** private bucket with OAC, three cache behaviours, the Lambda@Edge validator on all of them, a WAF web ACL that only allows the US and Canada (plus the IP reputation, common and known-bad-inputs rule sets), and A/AAAA aliases.
+- **CloudFront stack:** private bucket with OAC, three cache behaviors, the Lambda@Edge validator on all of them, a WAF web ACL that only allows the US and Canada (plus the IP reputation, common and known-bad-inputs rule sets), and A/AAAA aliases.
 - **DynamoDB:** `wedding-auth-table` (key `uuid`, 60-day TTL, fixed name because Lambda@Edge has no environment variables) and an RSVP table (key `firstName` + `lastName`).
 
 <figure>
 <svg viewBox="0 0 760 428" role="img" aria-labelledby="wa-title wa-desc" class="dg-warch" style="width:100%;height:auto">
 <title id="wa-title">Wedding site architecture</title>
-<desc id="wa-desc">A guest's browser reaches CloudFront through AWS WAF, which only admits traffic from the US and Canada. CloudFront has three behaviours, for the login app at /, the main site at /w/* and the after-party site at /s/*, all served from one private S3 bucket through Origin Access Control. A Lambda@Edge function runs on every viewer request and looks the guest's token up in the DynamoDB auth table. Separately, the browser calls API Gateway on api.domain/v1. A login Lambda handles POST /auth and POST /secret, reading both passwords from Secrets Manager and writing tokens to the auth table. An RSVP Lambda handles PUT /rsvp, reading the auth table and writing to the RSVP table. Route 53 holds aliases for the apex and api subdomain, and one ACM certificate covers the apex and a wildcard.</desc>
+<desc id="wa-desc">A guest's browser reaches CloudFront through AWS WAF, which only admits traffic from the US and Canada. CloudFront has three behaviors, for the login app at /, the main site at /w/* and the after-party site at /s/*, all served from one private S3 bucket through Origin Access Control. A Lambda@Edge function runs on every viewer request and looks the guest's token up in the DynamoDB auth table. Separately, the browser calls API Gateway on api.domain/v1. A login Lambda handles POST /auth and POST /secret, reading both passwords from Secrets Manager and writing tokens to the auth table. An RSVP Lambda handles PUT /rsvp, reading the auth table and writing to the RSVP table. Route 53 holds aliases for the apex and api subdomain, and one ACM certificate covers the apex and a wildcard.</desc>
 <defs><marker id="wa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
 <style>
 .dg-warch text{fill:var(--global-text-color);font-size:12px;text-anchor:middle}
@@ -79,7 +79,7 @@ Check out the demo site for an "anonymized" version of the original site and the
 <rect class="aws" x="300" y="80" width="170" height="64" rx="4"/>
 <text class="name" x="385" y="100">CloudFront</text>
 <text class="sub" x="385" y="117">/  ·  /w/*  ·  /s/*</text>
-<text class="sub" x="385" y="133">3 behaviours</text>
+<text class="sub" x="385" y="133">3 behaviors</text>
 <path class="ln" d="M385 144 V164"/>
 <rect class="aws" x="300" y="164" width="170" height="48" rx="4"/>
 <text class="name" x="385" y="184">Lambda@Edge</text>
