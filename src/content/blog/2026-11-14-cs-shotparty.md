@@ -141,7 +141,7 @@ The alarms caught both while it happened. Three of them emailed me within minute
 
 The rehearsal found one more bug: the PIN field showed up on an event with no PIN. `.field { display: grid }` overrode the `hidden` attribute, and every dev event had a PIN, so nobody had seen it. One global CSS rule and a regression test later, it was gone.
 
-The real event and its QR code were created that same morning. Month-to-date AWS spend at that point: **$0.002**. Afterwards, `npm run download` pulled every file and checked each one's MD5 against S3. The upload window closed itself 30 days later.
+The real event and its QR code were created that same morning. Month-to-date AWS spend at that point: **$0.002**. Afterward, `npm run download` pulled every file and checked each one's MD5 against S3. The upload window closed itself 30 days later.
 
 ### 4. Wrap it up and share
 

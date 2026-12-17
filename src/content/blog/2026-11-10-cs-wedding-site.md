@@ -35,7 +35,7 @@ The site grew in four stages. Each one added a feature, and most of them added a
 | 1. Announcement | one Angular app | S3, CloudFront, Route 53 |
 | 2. Gated site | login app at `/`, main site at `/w/` | Lambda@Edge, API Gateway, a Lambda for login, DynamoDB token table, Secrets Manager, WAF, ACM, all moved into CDK |
 | 3. Registration | RSVP form | a Lambda for RSVPs, DynamoDB RSVP table |
-| 4. After party | after-party app at `/s/` | a third CloudFront behaviour, `POST /secret`, a party flag on the token |
+| 4. After party | after-party app at `/s/` | a third CloudFront behavior, `POST /secret`, a party flag on the token |
 
 ### 1. Initial public announcement page
 
@@ -290,7 +290,7 @@ The result is one cookie and one login, with two levels of access. Approval live
 <figure>
 <svg viewBox="0 0 760 400" role="img" aria-labelledby="ws4-title ws4-desc" class="dg-ws4" style="width:100%;height:auto">
 <title id="ws4-title">Stage 4 architecture: the after party</title>
-<desc id="ws4-desc">Adds a /s/* CloudFront behaviour serving the after-party app from the same bucket. The Lambda@Edge function additionally checks a party flag on the token for /s/*. The login Lambda handles POST /secret, checking a second password in Secrets Manager and setting the party flag on the guest's existing token.</desc>
+<desc id="ws4-desc">Adds a /s/* CloudFront behavior serving the after-party app from the same bucket. The Lambda@Edge function additionally checks a party flag on the token for /s/*. The login Lambda handles POST /secret, checking a second password in Secrets Manager and setting the party flag on the guest's existing token.</desc>
 <style>
 .dg-ws4 text{fill:var(--global-text-color);font-size:13px;text-anchor:middle}
 .dg-ws4 .t{font-weight:500}
